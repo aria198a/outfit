@@ -12,7 +12,7 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 model, preprocess = clip.load("ViT-B/32", device=device, jit=False)
 
 # 2. 【關鍵修正】定義圖片路徑 (沿用之前的修正)
-main_dir = "for_CLIP_clothing/for_CLIP_clothing/IMAGES/"
+main_dir = r"D:\outfit\data\IMAGES"
 images_files = []
 
 if os.path.exists(main_dir):
@@ -71,4 +71,4 @@ def text_query_image(model, text_query, image_embeddings, images_files, result_c
 
 # 6. 測試搜尋
 # 範例：搜尋「紅色的衣服」
-text_query_image(model, "red", image_embeddings, images_files)
+text_query_image(model, "Clothing suitable for men to attend weddings", image_embeddings, images_files)
